@@ -1,14 +1,36 @@
 # iso-static
 
-Generative art sketches built with [p5.js](https://p5js.org). The first sketch layers three animated systems: an isometric grid with noise-driven height extrusion, a recursive fractal tree with per-frame branch wobble, and short-lived sketch tracers that fade with a hand-drawn tremor effect.
+A sketchbook of generative art drafts built with [p5.js](https://p5js.org). `index.html` is a gallery shell — pick a sketch from the dropdown, use the ◀ ▶ buttons, or the left/right arrow keys. Each sketch lives in its own file under `sketches/` and is listed in `sketches/manifest.js`.
 
 ![iso-static preview](https://raw.githubusercontent.com/kr0nin/iso-static/main/preview.png)
 
 ---
 
+## Sketchbook structure
+
+```
+index.html            gallery shell with sketch navigation
+sketches/
+  manifest.js         list of sketches (id, title, file, description)
+  iso-static.js       classic version — free-floating tracers
+  iso-runners.js      electric tracers that run along the iso grid edges
+```
+
+**Adding a sketch:** drop a p5.js global-mode `.js` file in `sketches/` and add an entry to `SKETCHES` in `sketches/manifest.js`. Each sketch is loaded on its own page (`?sketch=<id>`), so sketches don't need to worry about namespace collisions.
+
+---
+
 ## Sketches
 
-### `sketch.js` — Iso-Static
+### `sketches/iso-static.js` — Iso-Static (classic)
+
+The original draft. Three systems running simultaneously, with free-floating hand-drawn tracer strokes.
+
+### `sketches/iso-runners.js` — Iso Runners
+
+Same grid and tree, but the tracers are electric cyan runners that snap to actual isometric cell edges — they spawn on a random cell at its current noise-driven height and travel exactly along a top-face edge or a vertical face drop.
+
+Shared systems:
 
 Three systems running simultaneously:
 
