@@ -14,6 +14,10 @@ sketches/
   manifest.js         list of sketches (id, title, file, description)
   iso-static.js       classic version — free-floating tracers
   iso-runners.js      electric tracers that run along the iso grid edges
+  flow-field.js       particles drifting through a Perlin flow field
+  orbit-weave.js      counter-rotating orbit rings laced into a moiré weave
+  hex-pulse.js        breathing hex lattice with click shockwaves
+  ribbon-drift.js     silk-like noise ribbons leaning with the mouse
 ```
 
 **Adding a sketch:** drop a p5.js global-mode `.js` file in `sketches/` and add an entry to `SKETCHES` in `sketches/manifest.js`. Each sketch is loaded on its own page (`?sketch=<id>`), so sketches don't need to worry about namespace collisions.
@@ -30,9 +34,7 @@ The original draft. Three systems running simultaneously, with free-floating han
 
 Same grid and tree, but the tracers are electric cyan runners that snap to actual isometric cell edges — they spawn on a random cell at its current noise-driven height and travel exactly along a top-face edge or a vertical face drop.
 
-Shared systems:
-
-Three systems running simultaneously:
+Systems shared by the two iso sketches:
 
 | System | What it does |
 |---|---|
@@ -41,6 +43,22 @@ Three systems running simultaneously:
 | **Sketch tracers** | Short strokes spawned along iso cell edges, each with a lifetime that counts down. A jittered ghost duplicate of each stroke fakes a hand-drawn tremor. |
 
 **Mouse interaction:** moving the mouse slowly pulls the scene origin toward the cursor, giving a parallax drift.
+
+### `sketches/flow-field.js` — Flow Field
+
+420 particles pushed along a Perlin-noise vector field, drawing one segment per frame so the trails etch the field's currents. Moving the mouse stirs the field — nearby particles scatter away from the cursor.
+
+### `sketches/orbit-weave.js` — Orbit Weave
+
+Seven concentric orbit rings, alternating spin direction, radii breathing with noise. Matching orbiters on adjacent rings are connected by spokes; because the rings counter-rotate, the spokes shear into a constantly re-knotting moiré weave.
+
+### `sketches/hex-pulse.js` — Hex Pulse
+
+An axial-coordinate hex lattice where every cell's size, hue, and alpha breathe with Perlin noise. Clicking fires an expanding shockwave — cells flare as the ring front crosses them.
+
+### `sketches/ribbon-drift.js` — Ribbon Drift
+
+Nine horizontal ribbons, each a noise-displaced spine with two offset edge curves and sparse cross-hatching. Width pinches with its own noise so ribbons appear to twist; horizontal mouse position shears them like wind.
 
 ---
 
