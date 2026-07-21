@@ -203,7 +203,12 @@ function spawnAndDrawTracers() {
 //    Mouse slowly pulls the scene center toward the cursor.
 // ─────────────────────────────────────────────────────────────────────────────
 
+function mouseInCanvas() {
+  return mouseX >= 0 && mouseX <= width && mouseY >= 0 && mouseY <= height;
+}
+
 function mouseMoved() {
+  if (!mouseInCanvas()) return;
   cx += (mouseX - cx) * 0.05;
   cy += (mouseY - cy) * 0.05;
 }
